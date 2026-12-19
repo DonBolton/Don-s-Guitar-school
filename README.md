@@ -4,7 +4,7 @@ Et gitarspill i nettleseren. Tonene og akkordene ruller mot deg på en motorvei 
 
 ## Spill
 
-Åpne `index.html` i Chrome, eller bruk GitHub Pages-adressen hvis den er slått på. Trykk **Slå på mikrofon** og tillat mikrofonen.
+Spill på **https://donbolton.github.io/Don-s-Guitar-school/**, eller åpne `index.html` i Chrome. Trykk **Slå på mikrofon** og tillat mikrofonen.
 
 - Enkelttoner og akkorder (18 åpne grep og 5 kraftakkorder) gjenkjennes via mikrofonen
 - 25 låter og øvelser fordelt på 6 nivåer som låses opp med stjerner
