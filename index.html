@@ -59,6 +59,7 @@ button.pri{background:var(--terracota);border-color:var(--terracota);color:var(-
 button.pri:hover{background:var(--jerez);border-color:var(--jerez)}
 button.on{background:var(--olivo);border-color:var(--olivo);color:var(--cal)}
 label.tg{display:flex;align-items:center;gap:var(--space-8);min-height:44px;cursor:pointer;user-select:none}
+select{font:500 16px/1 var(--font-sans);color:var(--tinta);background:var(--cal);border:1px solid var(--tinta-suave);border-radius:var(--radius-sm);min-height:44px;padding:0 var(--space-12)}
 input[type=checkbox]{width:20px;height:20px;accent-color:var(--terracota)}
 input[type=range]{accent-color:var(--terracota);width:140px}
 .sp{flex:1}
@@ -152,6 +153,7 @@ summary{cursor:pointer;font-weight:500;min-height:28px}
   <button id="demo">Se demo</button>
   <span class="sp"></span>
   <label class="tg">Tempo <input type="range" id="tempo" min="40" max="120" step="5" value="70"> <b id="tempov">70%</b></label>
+  <label class="tg">Timing <select id="timing"><option value="easy">Romslig</option><option value="normal">Normal</option><option value="hard">Stram</option></select></label>
   <label class="tg"><input type="checkbox" id="wait"> Vent på meg</label>
   <label class="tg"><input type="checkbox" id="smart" checked> Smart tempo</label>
   <label class="tg"><input type="checkbox" id="drums" checked> Trommer</label>
@@ -186,6 +188,7 @@ summary{cursor:pointer;font-weight:500;min-height:28px}
       <p class="help">Hver bane er en streng: <b>E A D G B e</b> fra venstre (tykkeste streng til venstre). Tallet på tonen er båndet du skal trykke ned, og <b>0</b> betyr åpen streng. Spill tonen akkurat når den treffer streken.</p>
       <p class="help">En <b>akkord</b> kommer som en bred kloss over strengene du skal slå an, med navnet på. Grepet vises på gripebrettet under. Slå an alle strengene samtidig når klossen treffer streken.</p>
       <p class="help"><b>Vent på meg</b> stopper låten til du treffer riktig tone. Det er perfekt når du lærer en ny låt. <b>Smart tempo</b> øker farten med 10 % når du får over 90 % treff.</p>
+      <p class="help"><b>Timing</b> avgjør hvor presist du må treffe. Romslig gir god margin, Stram gir mer poeng per tone.</p>
       <p class="help">Bruk hodetelefoner hvis du har trommer på, så mikrofonen bare hører gitaren. Treff havner for sent? Juster forsinkelsen under Innstillinger.</p>
       <details>
         <summary>Innstillinger</summary>
@@ -344,10 +347,10 @@ const G={song:null,parsed:null,playing:false,demo:false,beat:-4,score:0,combo:0,
   pitch:0,pitchM:null,stable:0,onsetT:0,lastHitT:0,lastHitM:null,tapT:0,holdSince:0,hintT:-9,fx:[],msgT:0};
 let ac=null,an=null,an2=null,spec=null,chroma=null,buf=null,micOn=false,master=null;
 const set=store.settings;
-const ui={tempo:$('tempo'),wait:$('wait'),smart:$('smart'),drums:$('drums'),sens:$('sens'),lat:$('lat'),oct:$('oct'),vol:$('vol')};
+const ui={timing:$('timing'),tempo:$('tempo'),wait:$('wait'),smart:$('smart'),drums:$('drums'),sens:$('sens'),lat:$('lat'),oct:$('oct'),vol:$('vol')};
 for(const k of['wait','smart','drums','oct'])if(k in set)ui[k].checked=set[k];
-for(const k of['sens','lat','vol'])if(k in set)ui[k].value=set[k];
-function saveSet(){for(const k of['wait','smart','drums','oct'])set[k]=ui[k].checked;for(const k of['sens','lat','vol'])set[k]=+ui[k].value;save();$('latv').textContent=ui.lat.value}
+for(const k of['sens','lat','vol','timing'])if(k in set)ui[k].value=set[k];
+function saveSet(){for(const k of['wait','smart','drums','oct'])set[k]=ui[k].checked;for(const k of['sens','lat','vol'])set[k]=+ui[k].value;set.timing=ui.timing.value;save();$('latv').textContent=ui.lat.value}
 for(const k in ui)if(k!='tempo')ui[k].addEventListener('change',saveSet);
 ui.lat.addEventListener('input',()=>$('latv').textContent=ui.lat.value);$('latv').textContent=ui.lat.value;
 ui.tempo.addEventListener('input',()=>{$('tempov').textContent=ui.tempo.value+'%';if(G.song){store.tempo[G.song.id]=+ui.tempo.value;save()}});
@@ -454,18 +457,21 @@ function ticks(a,b){for(let k=Math.floor(a*2)+1;k<=Math.floor(b*2);k++){const be
   if(k%2==0){const i=((beat%4)+4)%4;if(i==0||i==2)drum('kick');else drum('snare')}drum('hat')}}
 function nextPending(){return G.parsed.notes.find(n=>!n.st)}
 function hit(n,err,now){const ae=Math.abs(err);n.st=1;n.err=err;G.hits++;G.combo++;G.maxCombo=Math.max(G.maxCombo,G.combo);
-  const perf=ae<.08||ui.wait.checked;if(perf)G.perfect++;const mult=Math.min(4,1+Math.floor(G.combo/8));G.score+=(perf?100:60)*mult;
+  const T=TIMING[ui.timing.value]||TIMING.easy,perf=ae<T.p||ui.wait.checked;if(perf)G.perfect++;const mult=Math.min(4,1+Math.floor(G.combo/8));G.score+=Math.round((perf?100:60)*mult*T.x);
   G.lastHitT=now;G.lastHitM=n.key;burst(n,perf);flash(perf?'Perfekt':(err<0?'Litt tidlig':'Litt sent'))}
 function miss(n){n.st=2;G.combo=0;flash('Ikke denne gangen')}
-function judge(now){const s=spb(),L=ui.lat.value/1000,W=ui.wait.checked;
+// Tidsvindu i sekunder: e = tidlig, l = sent, p = perfekt, x = poengfaktor
+const TIMING={easy:{e:.4,l:.42,p:.12,x:1},normal:{e:.25,l:.28,p:.08,x:1.15},hard:{e:.15,l:.17,p:.05,x:1.3}};
+function judge(now){const s=spb(),L=ui.lat.value/1000,W=ui.wait.checked,T=TIMING[ui.timing.value]||TIMING.easy;let first=true;
   for(const n of G.parsed.notes){if(n.st)continue;const err=(G.beat-n.b)*s-L;
-    if(err<-.22)break;
+    if(err<-T.e)break;
     if(G.demo){if(err>=-L){play(n);hit(n,0,now)}continue}
-    if(!W&&err>.26){miss(n);continue}
+    if(!W&&err>T.l){miss(n);continue}
     const fresh=G.lastHitM!==n.key||G.onsetT>G.lastHitT;
+    // mikrofon: alle toner i vinduet kan treffes, så en sen tone ikke blokkerer neste
     if(micOn&&matchN(n)&&fresh){hit(n,W?0:err,now);break}
-    if(!micOn&&G.tapT>G.lastHitT&&now-G.tapT<300){G.tapT=0;play(n);hit(n,W?0:err,now);break}
-    break}}
+    if(!micOn&&first&&G.tapT>G.lastHitT&&now-G.tapT<300){G.tapT=0;play(n);hit(n,W?0:err,now);break}
+    if(W||!micOn)break;first=false}}
 function frame(now){const dt=Math.min(.05,(now-(frame.last||now))/1000);frame.last=now;listen(now);
   if(G.playing&&G.parsed){const prev=G.beat;let nb=prev+dt/spb();
     if(ui.wait.checked&&!G.demo){const n=nextPending();if(n&&nb>=n.b){nb=Math.max(prev,n.b);
