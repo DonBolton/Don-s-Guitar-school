@@ -395,7 +395,9 @@ const LEVELS=[
  {n:'Mesternivået',ids:['akk5','shuffle','dovre','elise']}];
 const lvStars=L=>L.ids.reduce((a,id)=>a+(store.best[id]?.stars||0),0);
 const need=L=>L.ids.length+2;
-function unlocked(i){if(i<=0||store.unlockAll)return true;return unlocked(i-1)&&lvStars(LEVELS[i-1])>=need(LEVELS[i-1])}
+// Utviklermodus: alle låter er åpne. Sett til false når spillet er ferdig, så kommer nivålåsene tilbake.
+const DEV_OPEN=true;
+function unlocked(i){if(i<=0||DEV_OPEN||store.unlockAll)return true;return unlocked(i-1)&&lvStars(LEVELS[i-1])>=need(LEVELS[i-1])}
 const songLevel=id=>LEVELS.findIndex(L=>L.ids.includes(id));
 const canPlay=s=>s.custom||unlocked(songLevel(s.id));
 function renderSongs(){const all=allSongs(),by=id=>all.find(x=>x.id==id);
