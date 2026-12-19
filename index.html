@@ -385,7 +385,7 @@ async function startMic(){audio();
     const src=ac.createMediaStreamSource(st);an=ac.createAnalyser();an.fftSize=2048;src.connect(an);an2=ac.createAnalyser();an2.fftSize=8192;an2.smoothingTimeConstant=.2;src.connect(an2);spec=new Float32Array(an2.frequencyBinCount);buf=new Float32Array(an.fftSize);micOn=true;
     $('mic').textContent='Mikrofon på';$('mic').classList.add('on');$('micnote').textContent='Mikrofonen lytter. Spill en tone for å teste.';
     if(!G.playing)msg('Jeg hører deg!','Spill en streng og se «Jeg hører»')
-  }catch(e){micOn=false;$('micnote').textContent='Fikk ikke mikrofonen. Inne i Claude er den blokkert, så åpne index.html direkte i Chrome. Til da: trykk mellomrom i takt.';msg('Ingen mikrofon','Bruk mellomrom eller trykk på scenen')}}
+  }catch(e){micOn=false;$('micnote').innerHTML='Fikk ikke mikrofonen. Inne i Claude er den blokkert, så spill på <a href="https://donbolton.github.io/Don-s-Guitar-school/" style="color:var(--sup)">donbolton.github.io/Don-s-Guitar-school</a>. Til da: trykk mellomrom i takt.';msg('Ingen mikrofon','Bruk mellomrom eller trykk på scenen')}}
 $('mic').addEventListener('click',()=>{if(!micOn)startMic()});
 const Y=new Float32Array(1100);
 function yin(b,sr){const W=1024,maxT=Math.min(1000,Math.floor(sr/70)),minT=Math.floor(sr/1100);let rms=0;
