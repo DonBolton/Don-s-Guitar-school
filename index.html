@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Riffrush</title>
-<meta name="claude:search" content="Riffrush er et gitarspill der tonene ruller mot deg på en motorvei med seks strenger og båndnummer, og mikrofonen hører om du spiller riktig tone. Du velger en låt eller øvelse, spiller med trommer og metronom, får poeng, combo og stjerner, og tempoet øker når du mestrer låten. Har stemmeapparat, ventemodus for nybegynnere og egen tab-editor. Har også akkorder med akkordgjenkjenning, akkordskole med grep og akkordlåter. Har nivåer som låses opp med stjerner, XP og rang, dager på rad, dagens mål og merker. Over 25 låter: øvelser, folketoner, julesanger, klassisk, akkorder og riff. Ligner rytmespill for gitar.">
+<meta name="claude:search" content="Riffrush er et gitarspill der tonene ruller mot deg på en motorvei med seks strenger og båndnummer, og mikrofonen hører om du spiller riktig tone. Du velger en låt eller øvelse, spiller med trommer og metronom, får poeng, combo og stjerner, og tempoet øker når du mestrer låten. Har stemmeapparat, ventemodus for nybegynnere og egen tab-editor. Har også akkorder med akkordgjenkjenning, akkordskole med grep og akkordlåter, rockeriff og import av tekst-tabs. Har nivåer som låses opp med stjerner, XP og rang, dager på rad, dagens mål og merker. Over 25 låter: øvelser, folketoner, julesanger, klassisk, akkorder og riff. Ligner rytmespill for gitar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -182,12 +182,25 @@ summary{cursor:pointer;font-weight:500;min-height:28px}
 [Em]*2 [C]*2 [G]*2 [D]*2</textarea>
       <div class="err" id="cerr"></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="pri" id="csave">Lagre og spill</button><button id="cdel">Slett valgt egen låt</button></div>
+      <details id="imp" style="margin-top:var(--space-24)">
+        <summary>Last opp eller lim inn en tab</summary>
+        <p class="help">Vanlige tekst-tabs med seks linjer (e B G D A E) fungerer, slik du finner dem på nettet. Lim inn under, eller velg en .txt-fil. Toner som står rett over hverandre blir en akkord.</p>
+        <textarea id="itab" spellcheck="false" aria-label="Tab som skal importeres" placeholder="e|-----0-----|&#10;B|---1---1---|&#10;G|--2-----2--|&#10;D|-2---------|&#10;A|0----------|&#10;E|-----------|"></textarea>
+        <div class="set">
+          <label for="ifile">Tab-fil (.txt)</label><input type="file" id="ifile" accept=".txt,.tab,text/plain">
+          <label for="ibpm">Tempo (bpm)</label><input type="text" id="ibpm" value="90" inputmode="numeric" style="width:90px;margin:0">
+          <label for="irhythm">Rytme</label><select id="irhythm"><option value="space">Følg avstanden i tabben</option><option value="even">Jevn: hver tone et halvt slag</option></select>
+        </div>
+        <div class="err" id="ierr"></div>
+        <button id="iconv" class="pri">Gjør om til låt</button>
+      </details>
     </section>
     <section>
       <h2>Slik spiller du</h2>
       <p class="help">Hver bane er en streng: <b>E A D G B e</b> fra venstre (tykkeste streng til venstre). Tallet på tonen er båndet du skal trykke ned, og <b>0</b> betyr åpen streng. Spill tonen akkurat når den treffer streken.</p>
       <p class="help">En <b>akkord</b> kommer som en bred kloss over strengene du skal slå an, med navnet på. Grepet vises på gripebrettet under. Slå an alle strengene samtidig når klossen treffer streken.</p>
       <p class="help"><b>Vent på meg</b> stopper låten til du treffer riktig tone. Det er perfekt når du lærer en ny låt. <b>Smart tempo</b> øker farten med 10 % når du får over 90 % treff.</p>
+      <p class="help">Sitter du fast og vil se hele spillet? Skriv <b>rocknroll</b> på tastaturet et sted på siden, så åpnes alle låtene. Skriv det igjen for å låse dem.</p>
       <p class="help"><b>Timing</b> avgjør hvor presist du må treffe. Romslig gir god margin, Stram gir mer poeng per tone.</p>
       <p class="help">Bruk hodetelefoner hvis du har trommer på, så mikrofonen bare hører gitaren. Treff havner for sent? Juster forsinkelsen under Innstillinger.</p>
       <details>
@@ -256,6 +269,22 @@ function parse(txt){let bpm=90;const notes=[];let t=0;
   return{bpm,notes,len:t}}
 
 const BUILTIN=[
+ {id:'rk1',title:'Tre akkorder og en drøm',lvl:'Punk',txt:`bpm=140
+[A5]/2 [A5]/2 [A5]/2 [A5]/2 [D5]/2 [D5]/2 [E5]/2 [E5]/2
+[A5]/2 [A5]/2 [A5]/2 [A5]/2 [D5]/2 [D5]/2 [E5]/2 [E5]/2
+[D5]/2 [D5]/2 [D5]/2 [D5]/2 [A5]/2 [A5]/2 [E5]/2 [E5]/2 | [A5]*2`},
+ {id:'rk2',title:'Garasjebrøl',lvl:'Garasjerock',txt:`bpm=120
+[E5]/2 [E5]/2 [G5] [A5]/2 [A5]/2 [E5] | [E5]/2 [E5]/2 [G5] [C5] [D5]
+[E5]/2 [E5]/2 [G5] [A5]/2 [A5]/2 [E5] | [G5] [A5] [E5]*2`},
+ {id:'rk3',title:'Ørkenvei',lvl:'Bluesrock',txt:`bpm=95
+5:0/2 5:3/2 5:0/2 4:0/2 4:2 5:3 | 5:0/2 5:3/2 5:0/2 4:0/2 6:3 6:5
+5:0/2 5:3/2 5:0/2 4:0/2 4:2 4:0/2 5:3/2 | 6:5 6:3 5:0*2`},
+ {id:'rk4',title:'Galoppen',lvl:'Metall',txt:`bpm=90
+6:0/2 6:0/4 6:0/4 6:0/2 6:0/4 6:0/4 6:3 6:5 | 6:0/2 6:0/4 6:0/4 6:0/2 6:0/4 6:0/4 6:6 6:5
+6:0/2 6:0/4 6:0/4 6:0/2 6:0/4 6:0/4 6:3 6:5 | 6:7 6:5 6:3 6:0*2`},
+ {id:'rk5',title:'Stadionhymne',lvl:'Arenarock',txt:`bpm=110
+[A]*2 [A] [E] [D]*2 [D] [A] | [A]*2 [A] [E] [D] [E] [A]*2
+[D]*2 [D] [A] [E]*2 [E] [A] | [D] [E] [A] [E] [A]*4`},
  {id:'akk1',title:'Første akkorder: Em og G',lvl:'Akkorder',txt:`bpm=70
 [Em]*2 [Em]*2 [G]*2 [G]*2 | [Em]*2 [Em]*2 [G]*2 [G]*2 | [Em]*2 [G]*2 [Em]*2 [G]*2 | [Em]*4`},
  {id:'akk2',title:'A og D-bytte',lvl:'Akkorder',txt:`bpm=75
@@ -361,6 +390,7 @@ const LEVELS=[
  {n:'Små melodier',ids:['blinke','ro','spider','ode']},
  {n:'Første akkorder',ids:['akk1','akk2','bjelle','saints']},
  {n:'Rytme og riff',ids:['rock','akk3','kraft','grace']},
+ {n:'Rockeklubben',ids:['rk1','rk2','rk3','rk4','rk5']},
  {n:'Viderekommen',ids:['akk4','kanon','rising','jul','penta']},
  {n:'Mesternivået',ids:['akk5','shuffle','dovre','elise']}];
 const lvStars=L=>L.ids.reduce((a,id)=>a+(store.best[id]?.stars||0),0);
@@ -575,7 +605,7 @@ function streak(){const ds=new Set(store.days||[]);const d=new Date();if(!ds.has
   for(;;){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(!ds.has(k))break;n++;d.setDate(d.getDate()-1)}return n}
 const BADGES=[['first','Første låt','Fullfør en låt'],['star3','Tre stjerner','Få tre stjerner på en låt'],['chord','Akkordknuser','Få en stjerne på en akkordlåt'],
   ['combo25','Combokonge','Få 25 i combo'],['flawless','Feilfri','100 % treff uten Vent på meg'],['tempo100','Full fart','Få en stjerne på 100 % tempo'],
-  ['lvl2','Videre','Lås opp nivå 2'],['lvl4','Halvveis','Lås opp nivå 4'],['lvl6','Mesternivået','Lås opp nivå 6'],
+  ['lvl2','Videre','Lås opp nivå 2'],['lvl4','Halvveis','Lås opp nivå 4'],['lvl6','Mesternivået','Lås opp det siste nivået'],
   ['streak3','Tre dager på rad','Øv tre dager på rad'],['streak7','En hel uke','Øv sju dager på rad'],['plays25','Flittig','Fullfør 25 låter'],['own','Låtskriver','Lag din egen låt']];
 const medal=on=>`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 2h6l-3 12h-6zM21 2h6l3 12h-6z" fill="${on?'#a84a28':'#d9c8ae'}"/><circle cx="20" cy="25" r="12" fill="${on?'#d9a440':'#e6d8c2'}"/><path d="M20 17l2.4 5 5.4.6-4 3.7 1.1 5.3-4.9-2.7-4.9 2.7 1.1-5.3-4-3.7 5.4-.6z" fill="${on?'#2a1d17':'#d9c8ae'}"/></svg>`;
 function renderProfile(){store.badges=store.badges||{};const xp=store.xp||0,r=rankOf(xp),lo=RANKS[r][0],hi=RANKS[r+1]?.[0];
@@ -596,10 +626,47 @@ function progress(r){const L0=LEVELS.map((_,i)=>unlocked(i)),rk0=rankOf(store.xp
   if(r.acc==100&&!r.wait)award('flawless');if(r.tempo>=100&&r.stars)award('tempo100');
   const st=streak();if(st>=3)award('streak3');if(st>=7)award('streak7');if(store.plays>=25)award('plays25');
   const out=['+'+xp+' XP'];LEVELS.forEach((L,i)=>{if(unlocked(i)&&!L0[i]){out.push('Nivå '+(i+1)+' er låst opp');toast('Nivå '+(i+1)+': '+L.n+' er låst opp')}});
-  if(unlocked(1))award('lvl2');if(unlocked(3))award('lvl4');if(unlocked(5))award('lvl6');
+  if(unlocked(1))award('lvl2');if(unlocked(3))award('lvl4');if(unlocked(LEVELS.length-1))award('lvl6');
   const rk=rankOf(store.xp);if(rk>rk0){out.push('Ny rang: '+RANKS[rk][1]);toast('Ny rang: '+RANKS[rk][1])}
   return out.join(' · ')}
 $('all').checked=!!store.unlockAll;$('all').addEventListener('change',()=>{store.unlockAll=$('all').checked;save();renderSongs()});
+
+// ---------- import av tekst-tabs ----------
+const TABLINE=/^\s*([eBGDAEbgda])?\s*[|:]?([-0-9|hpbrxX\/\\~().*<>^v=s ]*[-|][-0-9|hpbrxX\/\\~().*<>^v=s ]*)$/;
+function tabToSong(txt,mode,bpm){
+  const lines=txt.replace(/\r/g,'').split('\n');const blocks=[];
+  for(let i=0;i+5<lines.length;i++){
+    const six=lines.slice(i,i+6);if(!six.every(l=>l.trim()&&TABLINE.test(l)&&(l.match(/-/g)||[]).length>=3))continue;
+    blocks.push(six.map(l=>{const m=TABLINE.exec(l);return m[2]}));i+=5}
+  if(!blocks.length)throw new Error('Fant ingen tab. Den trenger seks linjer etter hverandre, én per streng, med streker (-).');
+  const ev=[];let off=0;
+  for(const b of blocks){const w=Math.max(...b.map(l=>l.length)),cols=new Map();
+    b.forEach((l,row)=>{const s=row+1;const re=/\d{1,2}/g;let m;while(m=re.exec(l)){const f=+m[0];if(f>24)continue;
+      let c=m.index;for(const k of[c-1,c+1])if(cols.has(k)){c=k;break}
+      if(!cols.has(c))cols.set(c,{});cols.get(c)[s]=f}});
+    [...cols.keys()].sort((a,b)=>a-b).forEach(c=>ev.push({c:off+c,n:cols.get(c)}));off+=w+2}
+  if(!ev.length)throw new Error('Tabben har ingen tall (bånd).');
+  const per=4;const out=[];
+  ev.forEach((e,i)=>{let d=mode=='even'?.5:(i+1<ev.length?(ev[i+1].c-e.c)/per:1);d=Math.max(.25,Math.min(4,Math.round(d*4)/4));
+    const ss=Object.keys(e.n).map(Number);let tok;
+    if(ss.length==1)tok=ss[0]+':'+e.n[ss[0]];
+    else tok='['+[6,5,4,3,2,1].map(s=>s in e.n?e.n[s].toString(36):'x').join('')+']';
+    out.push(tok+(d==1?'':Number.isInteger(1/d)?'/'+(1/d):'*'+d))});
+  const rows=[];for(let i=0;i<out.length;i+=8)rows.push(out.slice(i,i+8).join(' '));
+  return 'bpm='+bpm+'\n# Importert fra tab\n'+rows.join('\n')}
+$('ifile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;if(f.size>500000){$('ierr').textContent='Filen er for stor';return}
+  $('itab').value=await f.text();if(!$('ctitle').value)$('ctitle').value=f.name.replace(/\.[^.]+$/,'')});
+$('iconv').addEventListener('click',()=>{const bpm=Math.min(240,Math.max(30,parseInt($('ibpm').value)||90));
+  try{const t=tabToSong($('itab').value,$('irhythm').value,bpm);parse(t);$('ctext').value=t;$('ierr').textContent='';
+    $('cerr').textContent='Tabben er gjort om. Sjekk teksten over, gi låten et navn og trykk Lagre og spill.';$('ctext').scrollIntoView({block:'center'})}
+  catch(err){$('ierr').textContent=err.message}});
+
+// ---------- juksekode ----------
+let typed='';
+addEventListener('keydown',e=>{const a=document.activeElement;if(/TEXTAREA|SELECT/.test(a.tagName)||a.type=='text'||e.key.length!=1)return;
+  typed=(typed+e.key.toLowerCase()).slice(-9);
+  if(typed.endsWith('rocknroll')){typed='';store.unlockAll=!store.unlockAll;$('all').checked=store.unlockAll;save();renderSongs();
+    toast(store.unlockAll?'Juksekode godtatt. Alle låter er åpne':'Juksekode slått av. Nivåene er låst igjen')}});
 
 // ---------- egne låter ----------
 $('csave').addEventListener('click',()=>{const title=$('ctitle').value.trim()||'Min låt',txt=$('ctext').value;
