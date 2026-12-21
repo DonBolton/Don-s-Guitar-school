@@ -1,19 +1,54 @@
 # Don's Guitar School – Riffrush
 
-Et gitarspill i nettleseren. Tonene og akkordene ruller mot deg på en motorvei med seks strenger, og mikrofonen hører om du spiller riktig.
+Et gitarspill i nettleseren. Tonene og akkordene ruller mot deg på en vei med seks strenger, og mikrofonen hører om du spiller riktig.
 
 ## Spill
 
-Spill på **https://donbolton.github.io/Don-s-Guitar-school/**, eller åpne `index.html` i Chrome. Trykk **Slå på mikrofon** og tillat mikrofonen.
+Spill på **https://donbolton.github.io/Don-s-Guitar-school/**. Trykk **Slå på mikrofon** og tillat mikrofonen. På mobil kan du legge siden til på hjemskjermen.
 
-- Enkelttoner og akkorder (18 åpne grep og 5 kraftakkorder) gjenkjennes via mikrofonen
-- 25 låter og øvelser fordelt på 6 nivåer som låses opp med stjerner
-- Vent på meg-modus, smart tempo, trommer og stemmeapparat
+- Enkelttoner og akkorder gjenkjennes via mikrofonen, med tre nivåer av strenghet og en akkordtest i akkordskolen
+- 30 låter og øvelser fordelt på 7 nivåer, hvert med en kort leksjon
+- Øv på en del av låten i loop, med tempo som øker når det sitter
+- Resultatskjermen viser bom per takt, om du ligger foran eller etter, og en knapp for å øve på den verste delen
+- Automatisk kalibrering av forsinkelsen med åtte klikk
+- Trommer, bass og komp, Vent på meg-modus, smart tempo og stemmeapparat
 - XP og rang, dager på rad, dagens mål og merker
-- Egne låter i et enkelt tab-format: `6:3` (streng:bånd), `A3` (tonenavn), `[Em]` (akkord), `*2` / `/2` for lengde, `-` for pause
+- Sikkerhetskopi av fremgangen (last ned, kopier, gjenopprett)
+- Egne låter i et enkelt tab-format, eller importert fra vanlige tekst-tabs
 
-Fremgangen lagres i nettleseren (localStorage).
+### Tab-formatet
 
-## Teknisk
+`6:3` (streng:bånd), `A3` (tonenavn), `[Em]` eller `[x02210]` (akkord), `*2` / `/2` for lengde, `-` for pause, `bpm=90` for tempo og `komp=C G/Am F` for kompet (én akkord per takt, to med skråstrek).
 
-Én HTML-fil uten byggesteg. Tonehøyde finnes med YIN-algoritmen, og akkorder med chroma-analyse av spekteret, begge via Web Audio API.
+## Kjør lokalt
+
+Koden bruker ES-moduler, så den må serveres fra en lokal server, ikke åpnes som fil:
+
+```bash
+python3 -m http.server 8000
+```
+
+Åpne så http://localhost:8000. Mikrofonen virker på `localhost` og på https.
+
+## Tester
+
+```bash
+npm test
+```
+
+Testene bruker Node sin innebygde testløper (Node 20 eller nyere) og har ingen avhengigheter.
+
+## Struktur
+
+| Fil | Innhold |
+| --- | --- |
+| `js/music.js` | Toner, akkorder, tab-parser, komp og utsnitt av takter |
+| `js/detect.js` | Tonehøyde (YIN), chroma, akkordgjenkjenning og anslag |
+| `js/judge.js` | Tidsvinduer, stjerner, bom-analyse, kalibrering og tempo i øving |
+| `js/progress.js` | Rang, dager på rad, merker og sikkerhetskopi |
+| `js/tabimport.js` | Gjør vanlige tekst-tabs om til låter |
+| `js/songs.js` | Låtene og nivåene |
+| `js/lessons.js` | Leksjonene og illustrasjonene deres |
+| `js/app.js` | Grensesnitt, lyd, spillmotor og tegning |
+
+Fremgangen lagres i nettleseren (localStorage). Ingen byggesteg.
