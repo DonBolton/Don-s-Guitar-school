@@ -25,6 +25,9 @@ const ART = {
   power: () => svg(board([[1, 2, '1'], [2, 2, '3']], [0], [3, 4, 5], 4, 40) + `<path d="M150 70 h40 m-8 -6 l8 6 -8 6" stroke="${ACC}"/>` + text(205, 110, 'flytt formen')),
   box: () => svg(board([[0, 1], [0, 4], [1, 1], [1, 3], [2, 1], [2, 3], [3, 1], [3, 3], [4, 1], [4, 4], [5, 1], [5, 4]]) + text(205, 70, 'Am') + text(205, 86, 'fra 5. bånd')),
   loop: () => svg(`<path d="M70 70 a50 30 0 1 1 100 0 a50 30 0 1 1 -100 0" stroke="${OK}"/><path d="M164 58 l6 12 8 -10" stroke="${OK}"/>` + text(120, 74, 'sakte, så litt raskere')),
+  mute: () => svg([0, 1, 2, 3, 4, 5].map(i => `<line x1="20" y1="${40 + i * 12}" x2="200" y2="${40 + i * 12}" stroke="${SOFT}"/>`).join('') +
+    `<line x1="200" y1="32" x2="200" y2="108" stroke-width="4"/><path d="M178 26 q-14 50 6 92 l18 0 q-12 -46 0 -92z" fill="${ACC}" stroke="none" opacity=".85"/>` +
+    text(110, 130, 'håndkanten hviler lett ved stolen')),
   waltz: () => svg(['1', '2', '3', '1', '2', '3'].map((t, i) => `<circle cx="${40 + i * 32}" cy="62" r="${t == '1' ? 11 : 6}" ${t == '1' ? `fill="${ACC}" stroke="none"` : ''}/>` + text(40 + i * 32, 100, t)).join('') + text(120, 128, 'tre slag i hver takt')),
   arp: () => svg(board([[2, 2, '2'], [3, 2, '3'], [4, 1, '1']], [1, 5], [0], 3) + [[1, '1'], [2, '2'], [3, '3'], [4, '4'], [5, '5']].map(([s, n], i) => text(75 + s * 18, 120, n)).join('') + text(205, 60, 'Am, én streng') + text(205, 76, 'om gangen')),
   spain: () => svg(['E', 'F', 'G', 'A', 'B', 'C', 'D', 'E'].map((t, i) => `<circle cx="${30 + i * 26}" cy="${96 - i * 8}" r="7" ${i == 1 ? `fill="${ACC}" stroke="none"` : ''}/>` + text(30 + i * 26, 122, t)).join('') + text(120, 30, 'frygisk skala: halvtone etter E'))
@@ -74,6 +77,15 @@ export const LESSONS = [
 <ul><li>Pekefingeren tar grunntonen, ringfingeren to bånd lenger opp på strengen under.</li>
 <li>Formen er lik overalt. Flytt den opp og ned halsen for å bytte akkord.</li>
 <li>Demp strengene du ikke bruker med undersiden av pekefingeren. Legg høyrehånden lett over strengene ved stolen for et tett, dempet lydbilde.</li></ul>`
+  },
+  {
+    title: 'Riffverkstedet', art: 'mute', body: `
+<p>Et riff er en kort figur som går igjen og bærer hele låten. Her får du blues, oktaver, punk, grunge, metall, funk og en første solo.</p>
+<ul><li><b>Demping:</b> la håndkanten på slaghånden hvile lett på strengene rett ved stolen. Tonen blir kort og tung, slik rock skal låte.</li>
+<li><b>Nedslag:</b> i punk og metall slår du bare nedover. Det gir jevn kraft. Hold håndleddet løst, så orker du hele låten.</li>
+<li><b>Oktaver:</b> i Nattoget hopper du mellom en tone på E-strengen og samme tone en oktav opp på D-strengen. Demp strengen imellom med en ledig finger.</li>
+<li>Pausene i Gummistrikk er like viktige som tonene. Løft fingrene litt, så strengene stopper.</li></ul>
+<p>Lær riffet sakte med Øv på en del, og la tempoet stige av seg selv.</p>`
   },
   {
     title: 'Leirbålet', art: 'arp', body: `

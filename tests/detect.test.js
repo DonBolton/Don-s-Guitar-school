@@ -42,6 +42,10 @@ test('akkordgjenkjenning skiller vanlige akkorder', () => {
   assert.ok(!chordMatch(null, chordOf('C'), 'easy'));
 });
 
+test('kraftakkordene skilles fra hverandre', () => {
+  for (const n of ['E5', 'F5', 'F#5', 'G5', 'A5', 'B5', 'C5', 'D5']) assert.equal(bestChord(chromaOf(n)).name, n);
+});
+
 test('anslag har sperretid', () => {
   const on = makeOnset(120);
   for (let t = 0; t < 100; t += 10) on(0.001, t);

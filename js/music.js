@@ -36,7 +36,7 @@ export const CHORDS = {
   E: '022100', Em: '022000', Em7: '022030', E7: '020100', A: 'x02220', Am: 'x02210', A7: 'x02020', Asus2: 'x02200',
   D: 'xx0232', Dm: 'xx0231', D7: 'xx0212', Dsus2: 'xx0230', G: '320003', G7: '320001', C: 'x32010', C7: 'x32310',
   F: 'xx3211', B7: 'x21202', Bm: 'x24432',
-  E5: '022xxx', A5: 'x022xx', D5: 'xx023x', G5: '355xxx', C5: 'x355xx'
+  E5: '022xxx', F5: '133xxx', 'F#5': '244xxx', G5: '355xxx', A5: 'x022xx', B5: 'x244xx', C5: 'x355xx', D5: 'xx023x'
 };
 
 export function norm(v) {
