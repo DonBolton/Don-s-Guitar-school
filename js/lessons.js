@@ -24,7 +24,10 @@ const ART = {
   }).join('')),
   power: () => svg(board([[1, 2, '1'], [2, 2, '3']], [0], [3, 4, 5], 4, 40) + `<path d="M150 70 h40 m-8 -6 l8 6 -8 6" stroke="${ACC}"/>` + text(205, 110, 'flytt formen')),
   box: () => svg(board([[0, 1], [0, 4], [1, 1], [1, 3], [2, 1], [2, 3], [3, 1], [3, 3], [4, 1], [4, 4], [5, 1], [5, 4]]) + text(205, 70, 'Am') + text(205, 86, 'fra 5. bånd')),
-  loop: () => svg(`<path d="M70 70 a50 30 0 1 1 100 0 a50 30 0 1 1 -100 0" stroke="${OK}"/><path d="M164 58 l6 12 8 -10" stroke="${OK}"/>` + text(120, 74, 'sakte, så litt raskere'))
+  loop: () => svg(`<path d="M70 70 a50 30 0 1 1 100 0 a50 30 0 1 1 -100 0" stroke="${OK}"/><path d="M164 58 l6 12 8 -10" stroke="${OK}"/>` + text(120, 74, 'sakte, så litt raskere')),
+  waltz: () => svg(['1', '2', '3', '1', '2', '3'].map((t, i) => `<circle cx="${40 + i * 32}" cy="62" r="${t == '1' ? 11 : 6}" ${t == '1' ? `fill="${ACC}" stroke="none"` : ''}/>` + text(40 + i * 32, 100, t)).join('') + text(120, 128, 'tre slag i hver takt')),
+  arp: () => svg(board([[2, 2, '2'], [3, 2, '3'], [4, 1, '1']], [1, 5], [0], 3) + [[1, '1'], [2, '2'], [3, '3'], [4, '4'], [5, '5']].map(([s, n], i) => text(75 + s * 18, 120, n)).join('') + text(205, 60, 'Am, én streng') + text(205, 76, 'om gangen')),
+  spain: () => svg(['E', 'F', 'G', 'A', 'B', 'C', 'D', 'E'].map((t, i) => `<circle cx="${30 + i * 26}" cy="${96 - i * 8}" r="7" ${i == 1 ? `fill="${ACC}" stroke="none"` : ''}/>` + text(30 + i * 26, 122, t)).join('') + text(120, 30, 'frygisk skala: halvtone etter E'))
 };
 
 export const LESSONS = [
@@ -59,6 +62,13 @@ export const LESSONS = [
 <li>Et riff er en kort figur som gjentas. Lær det sakte først, så øker farten nesten av seg selv.</li></ul>`
   },
   {
+    title: 'Folketoner og klassikere', art: 'waltz', body: `
+<p>Dette er melodier som har levd i hundrevis av år. Flere av dem går i tretakt, som en vals: tell <b>1-2-3</b>, med tyngden på 1.</p>
+<ul><li>Toner med lang hale på veien skal holdes. Noen varer halvannet slag, så den neste tonen kommer kort etter.</li>
+<li>Melodiene ligger i første posisjon. La pekefingeren ta bånd 1, langfingeren bånd 2 og så videre, så slipper hånden å flytte seg.</li>
+<li>Syng gjerne med inni deg. Kjenner du melodien, hører du selv når en tone er feil.</li></ul>`
+  },
+  {
     title: 'Rockeklubben', art: 'power', body: `
 <p>Kraftakkorder er rockens grunnmur: bare grunntonen og kvinten, ofte på de to eller tre tykkeste strengene.</p>
 <ul><li>Pekefingeren tar grunntonen, ringfingeren to bånd lenger opp på strengen under.</li>
@@ -66,11 +76,25 @@ export const LESSONS = [
 <li>Demp strengene du ikke bruker med undersiden av pekefingeren. Legg høyrehånden lett over strengene ved stolen for et tett, dempet lydbilde.</li></ul>`
   },
   {
+    title: 'Leirbålet', art: 'arp', body: `
+<p>Nå spiller du akkordene én streng om gangen. Det kalles et <i>arpeggio</i>, en brutt akkord: tonene kommer etter hverandre i stedet for samtidig.</p>
+<ul><li>Hold hele grepet nede før du begynner, og la strengene ringe ut. Bare fingrene på venstre hånd står stille.</li>
+<li>Start med basstonen, den tykkeste strengen i akkorden. Så går du oppover og ned igjen.</li>
+<li>Prøv tommelen på basstrengene og fingrene på de lyse, eller bruk plekter. Begge deler virker.</li></ul>`
+  },
+  {
     title: 'Viderekommen', art: 'box', body: `
 <p>Nå kommer sjuakkorder, blues og den pentatoniske skalaen, som de fleste rocke- og bluessoloer bygger på.</p>
 <ul><li>Sjuakkorder har én tone ekstra, og det gir bluesen sin farge. Merk hvordan A7 drar mot D7.</li>
 <li>Pentatonisk boks i A-moll ligger fra 5. bånd: to toner per streng, pekefinger og ringfinger eller lillefinger.</li>
-<li>I House of the Rising Sun kan du plukke strengene én og én, en <i>arpegio</i>, det vil si en brutt akkord.</li></ul>`
+<li>Shuffle betyr at åttendelene svinger: den første i hvert par er litt lengre enn den andre. Tell <i>ta-da, ta-da</i>.</li></ul>`
+  },
+  {
+    title: 'Spansk gitar', art: 'spain', body: `
+<p>Den spanske lyden kommer fra den <i>frygiske</i> skalaen: E med F rett over, bare en halvtone opp. Den lille avstanden gir den mørke, glødende fargen.</p>
+<ul><li>Akkordrekka Am, G, F, E heter den <i>andalusiske kadensen</i>, etter Andalucía i Sør-Spania. Den lander alltid på E.</li>
+<li>Slå an kraftig på første slag og lettere på resten. Gi <i>compás</i>, den faste pulsen, tyngde.</li>
+<li>I romansen ringer de åpne strengene hele tiden. Bare melodien på lyse e flytter seg.</li></ul>`
   },
   {
     title: 'Mesternivået', art: 'loop', body: `

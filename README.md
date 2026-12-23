@@ -7,7 +7,7 @@ Et gitarspill i nettleseren. Tonene og akkordene ruller mot deg på en vei med s
 Spill på **https://donbolton.github.io/Don-s-Guitar-school/**. Trykk **Slå på mikrofon** og tillat mikrofonen. På mobil kan du legge siden til på hjemskjermen.
 
 - Enkelttoner og akkorder gjenkjennes via mikrofonen, med tre nivåer av strenghet og en akkordtest i akkordskolen
-- 30 låter og øvelser fordelt på 7 nivåer, hvert med en kort leksjon
+- 42 låter og øvelser fordelt på 10 nivåer, hvert med en kort leksjon: folketoner, klassisk, rock, fingerplukk og spansk gitar
 - Øv på en del av låten i loop, med tempo som øker når det sitter
 - Resultatskjermen viser bom per takt, om du ligger foran eller etter, og en knapp for å øve på den verste delen
 - Automatisk kalibrering av forsinkelsen med åtte klikk
