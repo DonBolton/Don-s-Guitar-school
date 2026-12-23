@@ -1,4 +1,4 @@
-# Don's Guitar School – Riffrush
+# Don's Guitar School – Gitar demo
 
 Et gitarspill i nettleseren. Tonene og akkordene ruller mot deg på en vei med seks strenger, og mikrofonen hører om du spiller riktig.
 

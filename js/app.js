@@ -1,4 +1,4 @@
-// Riffrush: grensesnitt, lyd, spillmotor og tegning. Ren logikk ligger i de andre modulene.
+// Gitar demo: grensesnitt, lyd, spillmotor og tegning. Ren logikk ligger i de andre modulene.
 import { OPEN, SNAME, NAMES, BAR, nm, pc, CLIB, parse, kompAt, barCount, section } from './music.js';
 import { yin, freqToMidi, pitchMatch, chromaFromDb, makeSmoother, cos, bestChord, chordMatch, makeOnset, CHORD_MODES } from './detect.js';
 import { TIMING, starsFor, multFor, analyze, tendency, estimateLatency, nextTempo } from './judge.js';
@@ -785,7 +785,7 @@ $('bdl').addEventListener('click', () => {
   try {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([exportBackup(store)], { type: 'application/json' }));
-    a.download = 'riffrush-fremgang-' + today() + '.json';
+    a.download = 'gitar-demo-fremgang-' + today() + '.json';
     document.body.append(a); a.click(); a.remove();
     $('bmsg').textContent = 'Lastet ned. Skjedde ingenting, bruk Kopier i stedet.';
   } catch (e) { $('bmsg').textContent = 'Nedlasting virker ikke her. Bruk Kopier i stedet.'; }

@@ -43,8 +43,8 @@ export function exportBackup(store, now = new Date()) {
 // Sjekker at teksten er en gyldig sikkerhetskopi og gir tilbake fremgangen.
 export function importBackup(text) {
   let o;
-  try { o = JSON.parse(text); } catch { throw new Error('Dette er ikke en sikkerhetskopi fra Riffrush (ugyldig JSON).'); }
-  if (!o || o.app != 'riffrush' || typeof o.data != 'object' || !o.data) throw new Error('Dette er ikke en sikkerhetskopi fra Riffrush.');
+  try { o = JSON.parse(text); } catch { throw new Error('Dette er ikke en sikkerhetskopi fra Gitar demo (ugyldig JSON).'); }
+  if (!o || o.app != 'riffrush' || typeof o.data != 'object' || !o.data) throw new Error('Dette er ikke en sikkerhetskopi fra Gitar demo.');
   const d = o.data, out = { best: {}, tempo: {}, custom: [], settings: {} };
   const obj = x => x && typeof x == 'object' && !Array.isArray(x);
   if (obj(d.best)) for (const [id, b] of Object.entries(d.best)) {

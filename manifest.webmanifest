@@ -1,6 +1,6 @@
 {
-  "name": "Riffrush",
-  "short_name": "Riffrush",
+  "name": "Gitar demo",
+  "short_name": "Gitar demo",
   "description": "Lær gitar med en notevei som lytter til deg.",
   "lang": "nb",
   "start_url": "./",
